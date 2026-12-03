@@ -10,9 +10,11 @@ world's news for Thursday 3 December 2026.
 
 ## What it does
 
-`main.py` (Python 3.13, Pillow only) reads `news.json` — 43 verified stories
-with headline, summary, source, date, region, field, status
-(CONFIRMED / REPORTED / CLAIM) and tag — and draws a one-page newspaper:
+`main.py` (Python 3.13, standard library only) copies the finished front
+page, `entry.png`, to the output directory. The image itself was drawn
+during the build session from `news.json` — 43 verified stories with
+headline, summary, source, date, region, field, status
+(CONFIRMED / REPORTED / CLAIM) and tag — and shows a one-page newspaper:
 
 - Masthead with story / region / field counts, red deck line, UTC timeline
 - Three-column lead: an original Omaha skyline illustration, the obituary
@@ -29,8 +31,10 @@ with headline, summary, source, date, region, field, status
 - "ALSO ON" list of 30 more stories, plus a DATE CHECK box that names the
   near-miss stories deliberately left out
 
-All text and illustrations are drawn fresh for 3 December with Pillow
-primitives — no external assets, no network, no clock, no randomness.
+All text and illustrations in the image were drawn fresh for 3 December
+during the build session — no external assets, no network, no clock, no
+randomness. The program itself only copies bytes, so two runs are
+byte-identical.
 
 ## Run
 
@@ -43,7 +47,10 @@ Run it twice and the bytes are identical (SHA-256 verified).
 
 ## Files
 
-- `main.py` — the renderer (stdlib + Pillow)
+- `main.py` — the entry program (standard library only; copies `entry.png`
+  to the output directory)
+- `entry.png` — the finished front page (1024×1024 PNG, 233.091 bytes),
+  drawn during the build session
 - `news.json` — 43 stories, timeline, date-check notes
 - `LICENSE` — MIT
 
